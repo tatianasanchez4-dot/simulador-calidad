@@ -50,3 +50,34 @@ def test_sin_no_conformidades():
     puntuaciones_altas = {k: 5 for k in PUNTUACIONES_EJEMPLO}
     resultados = evaluar_clausulas("ISO 9001:2015", puntuaciones_altas)
     assert identificar_no_conformidades(resultados) == []
+
+
+# --- Pruebas para reporte.py ---
+
+from reporte import generar_reporte
+
+
+def test_reporte_contiene_nombre_norma():
+    resultados = evaluar_clausulas("ISO 9001:2015", PUNTUACIONES_EJEMPLO)
+    reporte = generar_reporte("ISO 9001:2015", resultados)
+    assert "ISO 9001:2015" in reporte
+
+
+def test_reporte_contiene_indice_madurez():
+    resultados = evaluar_clausulas("ISO 9001:2015", PUNTUACIONES_EJEMPLO)
+    reporte = generar_reporte("ISO 9001:2015", resultados)
+    assert "ÍNDICE DE MADUREZ" in reporte
+
+
+def test_reporte_detecta_no_conformidades():
+    puntuaciones_bajas = {k: 1 for k in PUNTUACIONES_EJEMPLO}
+    resultados = evaluar_clausulas("ISO 9001:2015", puntuaciones_bajas)
+    reporte = generar_reporte("ISO 9001:2015", resultados)
+    assert "NO CONFORMIDADES" in reporte
+
+
+def test_reporte_sin_no_conformidades():
+    puntuaciones_altas = {k: 5 for k in PUNTUACIONES_EJEMPLO}
+    resultados = evaluar_clausulas("ISO 9001:2015", puntuaciones_altas)
+    reporte = generar_reporte("ISO 9001:2015", resultados)
+    assert "No se detectaron no conformidades" in reporte
